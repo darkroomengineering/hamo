@@ -29,12 +29,16 @@ const callbacksMap = new Map<
   Element,
   ((entry: ResizeObserverEntry) => void)[]
 >()
+// observe() on an element that is already observed fires nothing, so a
+// subscriber that joins late gets the element's last entry from here instead.
+const lastEntries = new Map<Element, ResizeObserverEntry>()
 
 let sharedObserver: ResizeObserver | null = null
 function getSharedObserver() {
   if (!sharedObserver) {
     sharedObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
+        lastEntries.set(entry.target, entry)
         const callbacks = callbacksMap.get(entry.target)
         if (callbacks) {
           for (const cb of callbacks) {
@@ -71,6 +75,9 @@ function observeElement(
   const sharedObserver = getSharedObserver()
   sharedObserver.observe(el)
 
+  const lastEntry = lastEntries.get(el)
+  if (lastEntry) wrappedCallback(lastEntry)
+
   return () => {
     const callbacks = callbacksMap.get(el)
     if (callbacks) {
@@ -80,6 +87,7 @@ function observeElement(
       }
       if (callbacks.length === 0) {
         callbacksMap.delete(el)
+        lastEntries.delete(el)
         sharedObserver.unobserve(el)
       }
     }
