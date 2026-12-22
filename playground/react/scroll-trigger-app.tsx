@@ -356,6 +356,7 @@ function StepsDemo() {
       <div ref={setRef} className="st-steps-list">
         {Array.from({ length: STEP_COUNT }).map((_, i) => (
           <div
+            // eslint-disable-next-line react/no-array-index-key -- a placeholder list: the items have no id and never reorder
             key={i}
             ref={(el) => {
               itemRefs.current[i] = el

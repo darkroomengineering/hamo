@@ -91,7 +91,7 @@ function App() {
         contentRef.current = node
       }}
     >
-      <p ref={frameRef}></p>
+      <p ref={frameRef} />
       <p>
         window: {windowWidth} / {windowHeight}
       </p>

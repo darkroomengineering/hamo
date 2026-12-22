@@ -292,6 +292,7 @@ export function useScrollTrigger(
     return () => {
       window.removeEventListener('scroll', update, false)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- useEffectEvent here is hamo's own stable callback, not React's, so it is a safe dependency; ...deps is the caller's list
   }, [lenis, update, ...deps])
 
   // Recalculate when parent transforms change
