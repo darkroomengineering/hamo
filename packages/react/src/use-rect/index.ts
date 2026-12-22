@@ -85,11 +85,13 @@ export function useRect<L extends boolean = false>(
       height?: number
       element?: HTMLElement | null
     }) => {
+      /* eslint-disable no-param-reassign -- each argument falls back to the current rect; new locals would change the published code */
       top = top ?? rectRef.current.top
       left = left ?? rectRef.current.left
       width = width ?? rectRef.current.width
       height = height ?? rectRef.current.height
       element = element ?? rectRef.current.element
+      /* eslint-enable no-param-reassign */
 
       if (
         top === rectRef.current.top &&

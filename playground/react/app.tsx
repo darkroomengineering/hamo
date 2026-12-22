@@ -128,6 +128,7 @@ function RectDemo() {
         )}
       </div>
       {Array.from({ length: extraBlocks }).map((_, i) => (
+        // eslint-disable-next-line react/no-array-index-key -- a placeholder list: the items have no id and never reorder
         <div key={i} className="extra-block">
           Block {i + 1}
         </div>

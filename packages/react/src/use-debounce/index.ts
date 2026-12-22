@@ -52,6 +52,7 @@ export function useDebouncedEffect(
 
   useEffect(() => {
     return timeout(() => callback(), delay)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- useEffectEvent here is hamo's own stable callback, not React's, so it is a safe dependency; ...deps is the caller's list
   }, [delay, callback, ...deps])
 }
 
@@ -70,6 +71,7 @@ export function useDebouncedCallback<T>(
 
       timeoutRef.current = timeout(() => callback(...args), delay)
     },
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- useEffectEvent here is hamo's own stable callback, not React's, so it is a safe dependency; ...deps is the caller's list
     [delay, callback, ...deps]
   )
 
