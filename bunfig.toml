@@ -1,0 +1,5 @@
+# Rules that `bun lint` has and the `oxlint` package does not. They stay out
+# of oxlint.config.ts, which the editor extension has to load.
+[lint.rules]
+"no-dupe-args" = "error"
+"bun:test/no-duplicate-hooks" = "error"
