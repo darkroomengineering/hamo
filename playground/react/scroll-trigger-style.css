@@ -185,7 +185,9 @@ body {
   border: 2px solid var(--color-border);
   border-radius: 8px;
   overflow: hidden;
-  transition: border-color 0.3s ease, background 0.3s ease;
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease;
 }
 
 .st-event-box[data-active="true"] {
@@ -362,8 +364,7 @@ body {
   height: 100px;
   background: var(--color-accent);
   border-radius: 8px;
-  transform:
-    translateY(calc((1 - var(--progress, 0)) * 40px))
+  transform: translateY(calc((1 - var(--progress, 0)) * 40px))
     scale(calc(0.5 + var(--progress, 0) * 0.5))
     rotate(calc(var(--progress, 0) * 180deg));
   opacity: calc(0.2 + var(--progress, 0) * 0.8);

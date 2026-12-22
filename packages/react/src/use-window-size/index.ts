@@ -19,7 +19,11 @@ function windowSize(
     width,
     height,
     dpr,
-  }: { width: number; height: number; dpr: number }) => void,
+  }: {
+    width: number
+    height: number
+    dpr: number
+  }) => void,
   debounceDelay: number = defaultDebounceDelay
 ) {
   function onWindowResize() {

@@ -1,6 +1,6 @@
 import { useScrollTrigger, TransformProvider, useRect } from 'hamo'
-import { Debugger } from 'hamo/scroll-trigger/debugger'
 import type { TransformRef, UseScrollTriggerOptions } from 'hamo'
+import { Debugger } from 'hamo/scroll-trigger/debugger'
 import { useRef, useState } from 'react'
 
 function Section({

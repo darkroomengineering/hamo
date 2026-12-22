@@ -1,6 +1,5 @@
 'use client'
 
-import { useEffectEvent } from '../use-effect-event'
 import {
   createContext,
   forwardRef,
@@ -11,6 +10,7 @@ import {
   useImperativeHandle,
   useRef,
 } from 'react'
+import { useEffectEvent } from '../use-effect-event'
 
 const DEFAULT_TRANSFORM = {
   translate: { x: 0, y: 0, z: 0 },
@@ -82,7 +82,10 @@ type TransformProviderProps = {
  * }
  * ```
  */
-export const TransformProvider = forwardRef<TransformRef, TransformProviderProps>(function TransformProvider({ children }, ref) {
+export const TransformProvider = forwardRef<
+  TransformRef,
+  TransformProviderProps
+>(function TransformProvider({ children }, ref) {
   const parentTransformRef = useRef(structuredClone(DEFAULT_TRANSFORM))
   const transformRef = useRef(structuredClone(DEFAULT_TRANSFORM))
 
@@ -101,7 +104,10 @@ export const TransformProvider = forwardRef<TransformRef, TransformProviderProps
     transform.scale.y *= transformRef.current.scale.y
     transform.scale.z *= transformRef.current.scale.z
 
-    transform.userData = { ...transform.userData, ...transformRef.current.userData }
+    transform.userData = {
+      ...transform.userData,
+      ...transformRef.current.userData,
+    }
 
     return transform
   }

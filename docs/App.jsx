@@ -34,7 +34,7 @@ function App() {
     (value, prevValue) => {
       console.log('set', value, prevValue)
     },
-    [counter],
+    [counter]
   )
 
   useFramerate(1, (time, deltaTime) => {
@@ -45,14 +45,20 @@ function App() {
   const [setResizeObserverRef, entry] = useResizeObserver({})
 
   useEffect(() => {
-    console.log(entry?.borderBoxSize?.[0], entry?.contentRect, entry?.contentBoxSize?.[0])
+    console.log(
+      entry?.borderBoxSize?.[0],
+      entry?.contentRect,
+      entry?.contentBoxSize?.[0]
+    )
   }, [entry])
 
   const isTouch = useIsTouchDevice()
   const debug = useDebug()
   const isClient = useIsClient()
   const readyState = useDocumentReadyState()
-  const [setIntersectionRef, intersection] = useIntersectionObserver({ lazy: false })
+  const [setIntersectionRef, intersection] = useIntersectionObserver({
+    lazy: false,
+  })
   const isMobile = useMediaQuery('(max-width: 800px)')
   const { width: windowWidth, height: windowHeight } = useWindowSize()
 
@@ -96,7 +102,8 @@ function App() {
       <p>is client? {isClient ? 'yes' : 'no'}</p>
       <p>is mobile? {isMobile ? 'yes' : 'no'}</p>
       <div ref={setResizeObserverRef} className="rect">
-        {entry?.borderBoxSize?.[0].inlineSize} x {entry?.borderBoxSize?.[0].blockSize}
+        {entry?.borderBoxSize?.[0].inlineSize} x{' '}
+        {entry?.borderBoxSize?.[0].blockSize}
       </div>
       <div className="rect-wrapper">
         <div ref={setRectRef} className="rect">

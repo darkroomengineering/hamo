@@ -1,0 +1,70 @@
+import { defineConfig } from 'oxfmt'
+
+export default defineConfig({
+  printWidth: 80,
+  tabWidth: 2,
+  useTabs: false,
+  semi: false,
+  singleQuote: true,
+  trailingComma: 'es5',
+  endOfLine: 'lf',
+  embeddedLanguageFormatting: 'off',
+  sortImports: {
+    groups: [
+      'protocol',
+      ['builtin', 'external'],
+      ['internal', 'subpath'],
+      'parent',
+      ['sibling', 'index'],
+      'unknown',
+    ],
+    customGroups: [
+      {
+        groupName: 'protocol',
+        elementNamePattern: ['node:*', 'node:*/**', 'bun:*'],
+      },
+    ],
+    internalPattern: ['@/', '~/', '#', '$', '%'],
+    newlinesBetween: false,
+    partitionByNewline: true,
+  },
+  sortPackageJson: false,
+  overrides: [
+    { files: ['**/*.css'], options: { singleQuote: false } },
+    { files: ['**/*.css'], options: { useTabs: false, tabWidth: 2 } },
+    { files: ['docs/main.jsx'], options: { sortImports: false } },
+    // Sorting these imports reorders modules in the published build.
+    {
+      files: [
+        'packages/react/src/use-rect/index.ts',
+        'packages/react/src/use-scroll-trigger/index.ts',
+      ],
+      options: { sortImports: false },
+    },
+  ],
+  ignorePatterns: [
+    '**/.next/**',
+    '**/dist/**',
+    '**/public/**',
+    '/.github/**',
+    '/.vercel/**',
+    '/.husky/**',
+    'pnpm-lock.yaml',
+    'bun.lockb',
+    '*.md',
+    '*.mdx',
+    '**/public/*.js',
+    '**/.storybook/**',
+    '*.markdown',
+    '*.yml',
+    '*.yaml',
+    '*.toml',
+    '*.html',
+    '*.vue',
+    '*.svelte',
+    '*.astro',
+    '*.scss',
+    '*.less',
+    '*.hbs',
+  ],
+})
